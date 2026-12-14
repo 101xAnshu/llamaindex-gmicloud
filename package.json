@@ -1,0 +1,76 @@
+{
+  "name": "llamaindex-gmicloud",
+  "version": "0.1.0",
+  "description": "LlamaIndex.TS integration for GMI Cloud: chat LLM with streaming, tool calling, structured output, plus image, video, and text-to-speech tools.",
+  "license": "MIT",
+  "author": "Anshu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/101xAnshu/llamaindex-gmicloud.git"
+  },
+  "homepage": "https://github.com/101xAnshu/llamaindex-gmicloud#readme",
+  "bugs": {
+    "url": "https://github.com/101xAnshu/llamaindex-gmicloud/issues"
+  },
+  "keywords": [
+    "llamaindex",
+    "llamaindex-ts",
+    "gmi",
+    "gmicloud",
+    "llm",
+    "rag",
+    "agents",
+    "tool-calling",
+    "deepseek",
+    "qwen",
+    "ai"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "smoke": "bun run scripts/smoke.ts",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build"
+  },
+  "dependencies": {
+    "gmicloud-sdk": "^0.1.0",
+    "zod": "^4.6.6"
+  },
+  "peerDependencies": {
+    "@llamaindex/core": "^0.6.22"
+  },
+  "devDependencies": {
+    "@llamaindex/core": "0.6.22",
+    "@llamaindex/workflow": "1.1.24",
+    "@types/bun": "^1.4.5",
+    "llamaindex": "^0.12.1",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3"
+  }
+}
